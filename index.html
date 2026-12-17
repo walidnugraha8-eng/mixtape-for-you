@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mixtape for You — Side A</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (bulat lucu), Quicksand (halus manis), Patrick Hand (tulisan tangan) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FFF7EC",
+            paper: "#FFFDF8",
+            cocoa: "#4A3531",
+            softbrown: "#8A6F67",
+            peach: "#F7A188",
+            berry: "#EC7D93",
+            sage: "#8DB596",
+            butter: "#F7D97E",
+            skysoft: "#A7C7E7",
+          },
+          fontFamily: {
+            cute: ["Fredoka", "sans-serif"],
+            body: ["Quicksand", "sans-serif"],
+            hand: ["Patrick Hand", "cursive"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Latar pastel krem hangat dengan motif titik-titik buku catatan halus */
+    body {
+      background-color: #fff7ec;
+      color: #4a3531;
+      font-family: "Quicksand", sans-serif;
+      background-image:
+        radial-gradient(rgba(236, 125, 147, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(141, 181, 150, 0.14) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Kartu kertas lembut */
+    .paper-card {
+      background-color: #fffdf8;
+      box-shadow:
+        0 4px 0 rgba(74, 53, 49, 0.08),
+        0 14px 28px -10px rgba(74, 53, 49, 0.14);
+      border: 2px solid rgba(74, 53, 49, 0.1);
+    }
+
+    /* Washi tape pastel */
+    .washi-tape {
+      border-left: 2px dashed rgba(255, 255, 255, 0.7);
+      border-right: 2px dashed rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 5px rgba(74, 53, 49, 0.1);
+    }
+
+    /* Animasi putaran reel kaset */
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .reel-spinning {
+      animation: spinReel 2.6s linear infinite;
+    }
+    .reel-paused {
+      animation: spinReel 2.6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    /* Animasi kedip lampu indikator kecil */
+    @keyframes blinkLed {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px #ff6b8b; }
+      50% { opacity: 0.4; box-shadow: 0 0 2px #ff6b8b; }
+    }
+    .led-on {
+      background-color: #ff6b8b;
+      animation: blinkLed 1s ease-in-out infinite;
+    }
+    .led-off {
+      background-color: #9e8a84;
+    }
+
+    /* Animasi goyang gemas saat stiker diklik */
+    @keyframes cuteWiggle {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.06) rotate(-4deg); }
+      45% { transform: scale(1.08) rotate(4deg); }
+      70% { transform: scale(1.04) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .wiggle-pop {
+      animation: cuteWiggle 0.5s ease;
+    }
+
+    /* Animasi melayang pelan untuk dekorasi */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-soft {
+      animation: floatSoft 3.2s ease-in-out infinite;
+    }
+
+    /* Animasi teks pesan berjalan (marquee) di kaset */
+    @keyframes marqueeText {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marqueeText 10s linear infinite;
+    }
+    .marquee-paused {
+      animation-play-state: paused;
+    }
+
+    /* Confetti mini hati/bintang melayang */
+    @keyframes confettiFloat {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot));
+      }
+    }
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 18px;
+      animation: confettiFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Slider progres & volume pastel */
+    input[type="range"].cute-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].cute-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #f2e4d8;
+      border: 1.5px solid rgba(74, 53, 49, 0.12);
+    }
+    input[type="range"].cute-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 9999px;
+      background: #ec7d93;
+      border: 2.5px solid #fffdf8;
+      box-shadow: 0 2px 5px rgba(74, 53, 49, 0.25);
+      margin-top: -6.5px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].cute-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+    input[type="range"].cute-slider::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #f2e4d8;
+      border: 1.5px solid rgba(74, 53, 49, 0.12);
+    }
+    input[type="range"].cute-slider::-moz-range-thumb {
+      height: 18px;
+      width: 18px;
+      border-radius: 9999px;
+      background: #ec7d93;
+      border: 2.5px solid #fffdf8;
+      box-shadow: 0 2px 5px rgba(74, 53, 49, 0.25);
+    }
+
+    /* Tombol bulat empuk ala squishy */
+    .btn-squish {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .btn-squish:active {
+      transform: translateY(2px) scale(0.96);
+    }
+
+    /* Kertas bergaris untuk surat */
+    .lined-paper {
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(236, 125, 147, 0.18) 32px
+      );
+      line-height: 32px;
+    }
+
+    /* Toast */
+    .toast-enter {
+      animation: fadeUp 0.25s ease forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate(-50%, 12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-berry/25 selection:text-cocoa pb-16">
+
+  <!-- Header Atas -->
+  <header class="max-w-4xl mx-auto px-4 sm:px-6 pt-7 pb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper border border-berry/30 text-[11px] font-bold text-berry mb-2 shadow-sm">
+        <span>&#10024;</span>
+        <span>Pastel Edition &bull; Side A &bull; Handmade just for you</span>
+      </div>
+      <h1 id="pageTitle" class="font-cute text-4xl sm:text-5xl font-bold text-cocoa leading-tight">
+        Mixtape for You
+      </h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Virtual Hug Button with Counter -->
+      <button
+        id="hugBtn"
+        type="button"
+        class="btn-squish inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-berry text-white font-cute text-sm font-medium shadow-md hover:bg-[#e16881]"
+      >
+        <span class="text-base">&#129303;</span>
+        <span>Virtual Hug</span>
+        <span id="hugCountBadge" class="bg-white/25 px-2 py-0.5 rounded-full text-xs font-bold">0</span>
+      </button>
+
+      <button
+        id="toggleLetterBtn"
+        type="button"
+        class="btn-squish inline-flex items-center gap-2 px-4 py-2.5 rounded-full paper-card text-xs font-bold text-cocoa hover:bg-cream"
+      >
+        <span>&#128140;</span>
+        <span>Note Behind the Tape</span>
+      </button>
+
+      <button
+        id="editMetaBtn"
+        type="button"
+        class="btn-squish inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cocoa text-paper text-xs font-bold hover:bg-cocoa/90 shadow-sm"
+      >
+        <span>&#9998;</span>
+        <span>Edit Mixtape</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content (No Tracklist, Centered Cassette Deck) -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 mt-3 space-y-10">
+
+    <!-- Centered Retro Pastel Cassette Player -->
+    <section class="max-w-2xl mx-auto">
+      <div class="paper-card rounded-3xl p-5 sm:p-7 relative">
+        <!-- Decorative washi tape -->
+        <div class="washi-tape bg-butter/70 w-24 h-6 rounded-sm absolute -top-3 left-8 -rotate-3 pointer-events-none"></div>
+        <div class="washi-tape bg-berry/50 w-20 h-5 rounded-sm absolute -top-2.5 right-10 rotate-2 pointer-events-none"></div>
+
+        <!-- Pastel Cassette Theme Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span id="ledIndicator" class="w-2.5 h-2.5 rounded-full led-off inline-block"></span>
+            <span id="ledStatusText" class="text-[11px] font-bold text-softbrown">
+              Ready to spin for you~
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2" aria-label="Choose cassette color">
+            <span class="text-[11px] font-bold text-softbrown mr-1">Theme:</span>
+            <button type="button" data-theme="pink" title="Blush Pink" class="theme-dot w-5 h-5 rounded-full bg-[#F8C8D4] border-2 border-cocoa/30 hover:scale-110 transition-transform"></button>
+            <button type="button" data-theme="sage" title="Sage Green" class="theme-dot w-5 h-5 rounded-full bg-[#B9D8BE] border-2 border-cocoa/20 hover:scale-110 transition-transform"></button>
+            <button type="button" data-theme="butter" title="Butter Yellow" class="theme-dot w-5 h-5 rounded-full bg-[#FBE599] border-2 border-cocoa/20 hover:scale-110 transition-transform"></button>
+            <button type="button" data-theme="cream" title="Warm Cream" class="theme-dot w-5 h-5 rounded-full bg-[#F1DFC8] border-2 border-cocoa/20 hover:scale-110 transition-transform"></button>
+          </div>
+        </div>
+
+        <!-- Pastel Cassette Body -->
+        <div id="cassetteBody" class="bg-[#F8C8D4] rounded-3xl p-3.5 sm:p-5 border-2 border-cocoa/15 shadow-inner relative transition-colors duration-300">
+          <!-- Cute corner screws -->
+          <span class="absolute top-3 left-3 w-3 h-3 rounded-full bg-white/80 border border-cocoa/20 flex items-center justify-center text-[8px] text-cocoa/60 font-bold">+</span>
+          <span class="absolute top-3 right-3 w-3 h-3 rounded-full bg-white/80 border border-cocoa/20 flex items-center justify-center text-[8px] text-cocoa/60 font-bold">+</span>
+          <span class="absolute bottom-3 left-3 w-3 h-3 rounded-full bg-white/80 border border-cocoa/20 flex items-center justify-center text-[8px] text-cocoa/60 font-bold">+</span>
+          <span class="absolute bottom-3 right-3 w-3 h-3 rounded-full bg-white/80 border border-cocoa/20 flex items-center justify-center text-[8px] text-cocoa/60 font-bold">+</span>
+
+          <!-- Cassette Label Sticker -->
+          <div class="bg-[#FFFDF8] rounded-2xl p-3.5 sm:p-4 border-2 border-cocoa/10 relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-1.5 text-sm">
+                <span title="Ribbon">&#127872;</span>
+                <span title="Star">&#11088;</span>
+                <span title="Heart">&#128150;</span>
+              </div>
+              <span class="font-cute text-[10px] font-semibold bg-cocoa text-paper px-2.5 py-0.5 rounded-full tracking-wide">
+                SIDE A &bull; C-60
+              </span>
+            </div>
+
+            <div class="flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <h2 id="cassetteTitle" class="font-hand text-3xl sm:text-4xl font-bold text-cocoa truncate leading-none">
+                  Mixtape for You
+                </h2>
+              </div>
+              <p id="cassetteSourceBadge" class="text-[10px] font-bold text-sage shrink-0 bg-sage/15 px-2 py-0.5 rounded-full">
+                Lo-Fi Cute
+              </p>
+            </div>
+
+            <!-- Spinning Reels Window -->
+            <div class="mt-3 bg-[#4A3531] rounded-xl px-3.5 py-3 sm:py-4 flex items-center justify-between gap-3 border-2 border-[#362522] shadow-inner relative">
+              <!-- Left Reel -->
+              <svg id="reelLeft" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 reel-paused" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" fill="#FFF7EC" stroke="#E8C7C0" stroke-width="4" />
+                <circle cx="50" cy="50" r="32" fill="#4A3531" />
+                <circle cx="50" cy="50" r="22" fill="#F8C8D4" id="reelLeftHub" />
+                <rect x="46" y="16" width="8" height="17" rx="3" fill="#FFF7EC" />
+                <rect x="46" y="67" width="8" height="17" rx="3" fill="#FFF7EC" />
+                <rect x="16" y="46" width="17" height="8" rx="3" fill="#FFF7EC" />
+                <rect x="67" y="46" width="17" height="8" rx="3" fill="#FFF7EC" />
+                <circle cx="50" cy="50" r="7" fill="#4A3531" />
+              </svg>
+
+              <!-- Tiny marquee message window -->
+              <div class="flex-1 h-10 bg-[#32221f] rounded-lg border border-white/10 flex flex-col justify-center px-2.5 overflow-hidden">
+                <div class="overflow-hidden w-full">
+                  <span id="marqueeLabel" class="marquee-track marquee-paused font-cute text-xs text-butter">
+                    &#9834; Made this little tape for you &mdash; press play whenever you need a soft moment &#9834;
+                  </span>
+                </div>
+                <div class="w-full flex items-center justify-center gap-1 mt-1">
+                  <span class="h-1 flex-1 bg-white/15 rounded-full"></span>
+                  <span class="h-1 w-3 bg-berry rounded-full"></span>
+                  <span class="h-1 flex-1 bg-white/15 rounded-full"></span>
+                </div>
+              </div>
+
+              <!-- Right Reel -->
+              <svg id="reelRight" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 reel-paused" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" fill="#FFF7EC" stroke="#E8C7C0" stroke-width="4" />
+                <circle cx="50" cy="50" r="32" fill="#4A3531" />
+                <circle cx="50" cy="50" r="22" fill="#F8C8D4" id="reelRightHub" />
+                <rect x="46" y="16" width="8" height="17" rx="3" fill="#FFF7EC" />
+                <rect x="46" y="67" width="8" height="17" rx="3" fill="#FFF7EC" />
+                <rect x="16" y="46" width="17" height="8" rx="3" fill="#FFF7EC" />
+                <rect x="67" y="46" width="17" height="8" rx="3" fill="#FFF7EC" />
+                <circle cx="50" cy="50" r="7" fill="#4A3531" />
+              </svg>
+            </div>
+
+            <!-- Bottom Label Row -->
+            <div class="mt-2.5 flex items-center justify-between text-[11px] font-bold text-softbrown">
+              <span>Side A &bull; Lo-Fi Loop</span>
+              <span id="cassetteRecipient" class="font-hand text-xl text-berry leading-none">just for you &#9825;</span>
+            </div>
+          </div>
+
+          <!-- Cassette Trapezoid Bottom -->
+          <div class="mt-3 mx-auto w-2/3 h-3.5 rounded-t-lg bg-cocoa/15 flex items-center justify-evenly px-5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cocoa/35"></span>
+            <span class="w-10 h-1.5 rounded-full bg-cocoa/35"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-cocoa/35"></span>
+          </div>
+        </div>
+
+        <!-- Current Song Info -->
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-berry">
+              &#9835; Now Spinning
+            </p>
+            <h3 id="trackTitleDisplay" class="font-cute text-xl sm:text-2xl font-bold text-cocoa truncate">
+              Tattooed Heart
+            </h3>
+            <p id="trackArtistDisplay" class="text-xs font-semibold text-softbrown">
+              Ariana Grande &bull; Side A Track
+            </p>
+          </div>
+          <div class="font-cute text-xs font-semibold text-softbrown shrink-0 bg-cream px-3 py-1 rounded-full border border-cocoa/10">
+            <span id="currentTime">0:00</span> / <span id="durationTime">3:14</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-4">
+          <input
+            id="progressBar"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Song progress"
+            class="cute-slider w-full"
+          />
+        </div>
+
+        <!-- Simplified Player Controls + Upload MP3 directly on deck -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button
+              id="playPauseBtn"
+              type="button"
+              title="Play / Pause"
+              class="btn-squish w-14 h-14 rounded-full bg-berry text-white shadow-md hover:bg-[#e16881] border-2 border-white flex items-center justify-center shrink-0"
+            >
+              <svg id="playIcon" class="w-7 h-7 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <svg id="pauseIcon" class="w-7 h-7 hidden" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+              </svg>
+            </button>
+
+            <!-- Volume Slider -->
+            <div class="flex items-center gap-2 bg-cream px-3 py-2 rounded-full border border-cocoa/10">
+              <svg class="w-4 h-4 text-softbrown shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <input
+                id="volumeSlider"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.7"
+                aria-label="Volume"
+                class="cute-slider w-20 sm:w-28"
+              />
+            </div>
+          </div>
+
+          <!-- Simple Upload MP3 button directly on the player deck -->
+          <div class="flex items-center gap-2">
+            <input id="mp3FileInput" type="file" accept="audio/*" class="hidden" />
+            <button
+              id="addMp3Btn"
+              type="button"
+              class="btn-squish inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-sage text-white font-cute text-xs font-medium hover:bg-[#7da586] shadow-sm border-2 border-white"
+            >
+              <span class="text-sm leading-none">+</span>
+              <span>Upload MP3</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tiny Sweet Tape Note -->
+        <div class="mt-5 rounded-2xl bg-cream border-2 border-dashed border-berry/35 p-4 relative">
+          <span class="text-[11px] font-bold text-berry block mb-0.5">
+            &#128172; Little note on the tape:
+          </span>
+          <p id="trackNoteDisplay" class="font-hand text-2xl text-cocoa leading-snug">
+            &ldquo;Wrap me in your jacket, kiss me underneath the moonlight... this song feels just like being in your arms—warm, dreamy, and completely safe.&rdquo;
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note Behind the Tape (Sweet Handwritten English Letter) -->
+    <section id="letterSection" class="hidden">
+      <div class="paper-card rounded-3xl p-6 sm:p-9 relative max-w-3xl mx-auto">
+        <div class="washi-tape bg-berry/50 w-28 h-6 rounded-sm absolute -top-3 left-1/2 -translate-x-1/2 rotate-1 pointer-events-none"></div>
+
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-berry">
+              &#128140; Tucked inside the cassette case
+            </p>
+            <h2 class="font-cute text-3xl font-bold text-cocoa">
+              Note Behind the Tape
+            </h2>
+          </div>
+          <button
+            id="closeLetterBtn"
+            type="button"
+            class="btn-squish text-xs font-bold px-3.5 py-1.5 rounded-full border-2 border-cocoa/10 text-softbrown hover:bg-cream"
+          >
+            Close &times;
+          </button>
+        </div>
+
+        <div id="linerNoteDisplay" class="lined-paper pt-2 pb-4 px-2 font-hand text-2xl sm:text-[26px] text-cocoa whitespace-pre-line"></div>
+
+        <div class="mt-4 pt-3 border-t-2 border-dashed border-cocoa/10 flex items-center justify-between text-xs font-bold text-softbrown">
+          <span>Saved right here in your browser &#10024;</span>
+          <button id="editLetterInlineBtn" type="button" class="text-berry hover:underline">
+            Edit note &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cute Pomeranian Dog & Sweet Letter Section -->
+    <section class="pt-2 max-w-3xl mx-auto">
+      <div class="paper-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="washi-tape bg-butter/80 w-24 h-6 rounded-sm absolute -top-3 left-10 -rotate-2 pointer-events-none"></div>
+        <div class="washi-tape bg-sage/60 w-20 h-5 rounded-sm absolute -top-2.5 right-10 rotate-3 pointer-events-none"></div>
+
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+          <!-- Cute Fluffy Pomeranian Illustration (clickable!) -->
+          <div class="flex flex-col items-center shrink-0">
+            <button
+              id="pomCard"
+              type="button"
+              title="Tap to pet the Pomeranian!"
+              class="btn-squish bg-[#FFF4E4] hover:bg-[#ffecd1] border-2 border-butter/80 rounded-3xl p-4 shadow-sm relative cursor-pointer group"
+            >
+              <span class="absolute top-2.5 right-2.5 text-[10px] font-bold text-[#a37d1b] bg-white/90 px-2 py-0.5 rounded-full">
+                pet me!
+              </span>
+              <svg viewBox="0 0 200 200" class="w-40 h-40 sm:w-44 sm:h-44 drop-shadow-sm" aria-label="Cute fluffy Pomeranian dog">
+                <!-- Fluffy Tail -->
+                <circle cx="152" cy="128" r="24" fill="#F6C88C" stroke="#4A3531" stroke-width="4" />
+                <circle cx="158" cy="120" r="14" fill="#FCE1BA" />
+
+                <!-- Fluffy Body -->
+                <ellipse cx="100" cy="144" rx="46" ry="34" fill="#F6C88C" stroke="#4A3531" stroke-width="4" />
+                <ellipse cx="100" cy="148" rx="30" ry="24" fill="#FFF7EC" />
+
+                <!-- Cute Paws -->
+                <ellipse cx="78" cy="172" rx="12" ry="8" fill="#FFF7EC" stroke="#4A3531" stroke-width="3.5" />
+                <ellipse cx="122" cy="172" rx="12" ry="8" fill="#FFF7EC" stroke="#4A3531" stroke-width="3.5" />
+
+                <!-- Fluffy Ears -->
+                <polygon points="54,74 60,36 86,58" fill="#F2B975" stroke="#4A3531" stroke-width="4" stroke-linejoin="round" />
+                <polygon points="146,74 140,36 114,58" fill="#F2B975" stroke="#4A3531" stroke-width="4" stroke-linejoin="round" />
+                <polygon points="62,67 65,47 80,60" fill="#F8C8D4" />
+                <polygon points="138,67 135,47 120,60" fill="#F8C8D4" />
+
+                <!-- Cloud-like Fluffy Head -->
+                <circle cx="62" cy="100" r="28" fill="#F6C88C" stroke="#4A3531" stroke-width="4" />
+                <circle cx="138" cy="100" r="28" fill="#F6C88C" stroke="#4A3531" stroke-width="4" />
+                <circle cx="100" cy="86" r="38" fill="#F6C88C" stroke="#4A3531" stroke-width="4" />
+                <circle cx="100" cy="112" r="32" fill="#F6C88C" stroke="#4A3531" stroke-width="4" />
+                <!-- Inner face fill to hide inner strokes -->
+                <ellipse cx="100" cy="98" rx="46" ry="38" fill="#F6C88C" />
+                <ellipse cx="100" cy="108" rx="34" ry="24" fill="#FFF7EC" />
+
+                <!-- Tiny Cute Eyes -->
+                <circle cx="80" cy="95" r="6" fill="#4A3531" />
+                <circle cx="78" cy="93" r="2.2" fill="#FFFFFF" />
+                <circle cx="120" cy="95" r="6" fill="#4A3531" />
+                <circle cx="118" cy="93" r="2.2" fill="#FFFFFF" />
+
+                <!-- Eyebrows (soft cream dots) -->
+                <ellipse cx="80" cy="82" rx="5.5" ry="3" fill="#FFF7EC" />
+                <ellipse cx="120" cy="82" rx="5.5" ry="3" fill="#FFF7EC" />
+
+                <!-- Rosy Blush -->
+                <ellipse cx="66" cy="106" rx="9" ry="5.5" fill="#F8A5B8" opacity="0.75" />
+                <ellipse cx="134" cy="106" rx="9" ry="5.5" fill="#F8A5B8" opacity="0.75" />
+
+                <!-- Nose & Happy Smile + Tiny Tongue -->
+                <ellipse cx="100" cy="104" rx="5.5" ry="4" fill="#4A3531" />
+                <path d="M90 112 Q95 117 100 111 Q105 117 110 112" fill="none" stroke="#4A3531" stroke-width="3" stroke-linecap="round" />
+                <path d="M96 114 Q100 123 104 114 Z" fill="#EC7D93" />
+
+                <!-- Red Ribbon Collar -->
+                <path d="M74 134 Q100 144 126 134" fill="none" stroke="#EC7D93" stroke-width="6" stroke-linecap="round" />
+                <circle cx="100" cy="141" r="5" fill="#FBE599" stroke="#4A3531" stroke-width="2" />
+
+                <!-- Tiny Floating Heart -->
+                <path d="M150 48 C144 40, 134 46, 150 58 C166 46, 156 40, 150 48 Z" fill="#EC7D93" />
+              </svg>
+            </button>
+            <p class="font-cute font-bold text-cocoa text-base mt-3">Fluffy Pom Mail</p>
+            <p id="pomMessageText" class="text-xs font-semibold text-softbrown text-center mt-0.5 max-w-[190px]">
+              Tap the pup for a tiny pat &amp; heart confetti!
+            </p>
+          </div>
+
+          <!-- Sweet English Letter right beside the Pomeranian -->
+          <div class="flex-1 w-full">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-berry">
+                  &#128140; Special Delivery
+                </span>
+                <h2 class="font-cute text-2xl sm:text-3xl font-bold text-cocoa leading-tight">
+                  A Little Letter for You
+                </h2>
+              </div>
+              <button
+                id="editPomLetterBtn"
+                type="button"
+                class="btn-squish text-[11px] font-bold px-3 py-1.5 rounded-full bg-cream border border-cocoa/15 text-softbrown hover:text-berry shrink-0"
+              >
+                Edit &#9998;
+              </button>
+            </div>
+
+            <div
+              id="pomLetterDisplay"
+              class="lined-paper bg-paper rounded-2xl border-2 border-dashed border-berry/30 px-4 py-3 font-hand text-2xl text-cocoa whitespace-pre-line"
+            ></div>
+
+            <p class="mt-3 text-[11px] font-bold text-softbrown flex items-center justify-end gap-1.5">
+              <span>Delivered with a fluffy tail wag</span>
+              <span>&#128054;&#10024;</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Mixtape & Letter Modal -->
+  <div
+    id="editModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/45 backdrop-blur-[2px] p-4"
+  >
+    <div class="paper-card rounded-3xl w-full max-w-lg p-6 relative">
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="absolute top-4 right-4 text-softbrown hover:text-cocoa font-bold text-lg px-2 py-1"
+      >
+        &times;
+      </button>
+
+      <h3 class="font-cute text-3xl font-bold text-cocoa">Edit Mixtape &#9998;</h3>
+      <p class="text-xs font-semibold text-softbrown mb-4">
+        Tweak the tape title, who it's for, and the little note behind the tape. Everything saves right in your browser.
+      </p>
+
+      <form id="editForm" class="space-y-4">
+        <div>
+          <label for="inputTitle" class="block text-xs font-bold text-softbrown mb-1">
+            Mixtape Title
+          </label>
+          <input
+            id="inputTitle"
+            type="text"
+            class="w-full rounded-2xl border-2 border-cocoa/15 bg-white px-4 py-2.5 text-sm font-semibold text-cocoa focus:outline-none focus:border-berry"
+            placeholder="e.g., Mixtape for You"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="inputRecipient" class="block text-xs font-bold text-softbrown mb-1">
+            To (Name)
+          </label>
+          <input
+            id="inputRecipient"
+            type="text"
+            class="w-full rounded-2xl border-2 border-cocoa/15 bg-white px-4 py-2.5 text-sm font-semibold text-cocoa focus:outline-none focus:border-berry"
+            placeholder="e.g., You"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="inputLinerNote" class="block text-xs font-bold text-softbrown mb-1">
+            Note Behind the Tape
+          </label>
+          <textarea
+            id="inputLinerNote"
+            rows="6"
+            class="w-full rounded-2xl border-2 border-cocoa/15 bg-white px-4 py-2.5 text-sm font-semibold text-cocoa focus:outline-none focus:border-berry resize-y"
+            placeholder="Write something sweet..."
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            id="cancelEditBtn"
+            type="button"
+            class="btn-squish px-4 py-2 rounded-full border-2 border-cocoa/10 text-xs font-bold text-softbrown hover:bg-cream"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn-squish px-5 py-2.5 rounded-full bg-berry text-xs font-cute font-bold text-white hover:bg-[#e16881] shadow-sm"
+          >
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-cocoa text-paper font-cute text-xs px-4 py-2.5 rounded-full shadow-lg"
+  ></div>
+
+  <!-- Elemen Audio untuk MP3 lokal -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT DATA & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "mixtape_for_you_meta_v3";
+    const HUG_KEY = "mixtape_for_you_hugs_v1";
+
+    const defaultMeta = {
+      title: "Mixtape for You",
+      recipient: "my favorite person",
+      theme: "pink",
+      linerNote: `Hey love,\n\nI made this tiny pastel mixtape just for you—no photos, no complicated tracklist, just one song that reminds me of how lucky I am to have you.\n\nYou have the cutest laugh, the kindest heart, and the sweetest way of making even my most ordinary days feel like sunshine. I'm genuinely so proud of you, and I love every little thing about you.\n\nWhenever you miss me or just want a soft moment, press play on this tape, pet the little Pomeranian, and take a virtual hug.\n\nAlways yours, with all my heart ♡`,
+    };
+
+    const cassetteThemes = {
+      pink: { body: "#F8C8D4", hub: "#F8C8D4" },
+      sage: { body: "#B9D8BE", hub: "#B9D8BE" },
+      butter: { body: "#FBE599", hub: "#FBE599" },
+      cream: { body: "#F1DFC8", hub: "#F1DFC8" },
+    };
+
+    function loadMeta() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          return { ...defaultMeta, ...saved };
+        }
+      } catch {
+        // Abaikan jika localStorage diblokir
+      }
+      return { ...defaultMeta };
+    }
+
+    function saveMeta() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(meta));
+      } catch {
+        // Abaikan
+      }
+    }
+
+    function loadHugCount() {
+      try {
+        return parseInt(localStorage.getItem(HUG_KEY) || "0", 10) || 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function saveHugCount() {
+      try {
+        localStorage.setItem(HUG_KEY, String(hugCount));
+      } catch {
+        // Abaikan
+      }
+    }
+
+    // =========================================================================
+    // 2. DOM REFERENCES & STATE
+    // =========================================================================
+    const pageTitle = document.getElementById("pageTitle");
+    const cassetteTitle = document.getElementById("cassetteTitle");
+    const cassetteRecipient = document.getElementById("cassetteRecipient");
+    const cassetteBody = document.getElementById("cassetteBody");
+    const reelLeft = document.getElementById("reelLeft");
+    const reelRight = document.getElementById("reelRight");
+    const reelLeftHub = document.getElementById("reelLeftHub");
+    const reelRightHub = document.getElementById("reelRightHub");
+    const marqueeLabel = document.getElementById("marqueeLabel");
+    const ledIndicator = document.getElementById("ledIndicator");
+    const ledStatusText = document.getElementById("ledStatusText");
+    const cassetteSourceBadge = document.getElementById("cassetteSourceBadge");
+
+    const trackTitleDisplay = document.getElementById("trackTitleDisplay");
+    const trackArtistDisplay = document.getElementById("trackArtistDisplay");
+    const trackNoteDisplay = document.getElementById("trackNoteDisplay");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationTimeEl = document.getElementById("durationTime");
+    const progressBar = document.getElementById("progressBar");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const mp3FileInput = document.getElementById("mp3FileInput");
+    const addMp3Btn = document.getElementById("addMp3Btn");
+    const audioPlayer = document.getElementById("audioPlayer");
+
+    const hugBtn = document.getElementById("hugBtn");
+    const hugCountBadge = document.getElementById("hugCountBadge");
+    const pomCard = document.getElementById("pomCard");
+    const pomMessageText = document.getElementById("pomMessageText");
+    const pomLetterDisplay = document.getElementById("pomLetterDisplay");
+    const editPomLetterBtn = document.getElementById("editPomLetterBtn");
+
+    const toggleLetterBtn = document.getElementById("toggleLetterBtn");
+    const letterSection = document.getElementById("letterSection");
+    const closeLetterBtn = document.getElementById("closeLetterBtn");
+    const linerNoteDisplay = document.getElementById("linerNoteDisplay");
+    const editLetterInlineBtn = document.getElementById("editLetterInlineBtn");
+
+    const editMetaBtn = document.getElementById("editMetaBtn");
+    const editModal = document.getElementById("editModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const editForm = document.getElementById("editForm");
+    const inputTitle = document.getElementById("inputTitle");
+    const inputRecipient = document.getElementById("inputRecipient");
+    const inputLinerNote = document.getElementById("inputLinerNote");
+    const toastEl = document.getElementById("toast");
+
+    let meta = loadMeta();
+    let hugCount = loadHugCount();
+    let isPlaying = false;
+    let isUsingFallbackAudio = true;
+    let audioCtx = null;
+    let synthGain = null;
+    let synthTimer = null;
+    let fallbackProgressTimer = null;
+    let fallbackElapsed = 0;
+    let noteStep = 0;
+    let toastTimer = null;
+
+    const currentSong = {
+      title: "Tattooed Heart",
+      artist: "Ariana Grande • Side A Track",
+      duration: 194,
+      src: "",
+      note: "“Wrap me in your jacket, kiss me underneath the moonlight... this song feels just like being in your arms—warm, dreamy, and completely safe.”",
+      melody: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23, 440.0, 523.25, 440.0, 349.23],
+    };
+
+    // =========================================================================
+    // 3. UI HELPERS & RENDER FUNCTIONS
+    // =========================================================================
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
+    function applyCassetteTheme(themeName) {
+      const t = cassetteThemes[themeName] || cassetteThemes.pink;
+      cassetteBody.style.backgroundColor = t.body;
+      reelLeftHub.setAttribute("fill", t.hub);
+      reelRightHub.setAttribute("fill", t.hub);
+      document.querySelectorAll(".theme-dot").forEach((dot) => {
+        const active = dot.dataset.theme === themeName;
+        dot.classList.toggle("border-cocoa", active);
+        dot.classList.toggle("border-cocoa/20", !active);
+        dot.classList.toggle("scale-110", active);
+      });
+    }
+
+    function updateCassetteInfo() {
+      trackTitleDisplay.textContent = currentSong.title;
+      trackArtistDisplay.textContent = currentSong.artist;
+      trackNoteDisplay.textContent = currentSong.note;
+      durationTimeEl.textContent = formatTime(currentSong.duration);
+      cassetteSourceBadge.textContent = currentSong.src ? "MP3 Ready" : "Lo-Fi Cute";
+    }
+
+    function renderMeta() {
+      pageTitle.textContent = meta.title;
+      cassetteTitle.textContent = meta.title;
+      cassetteRecipient.textContent = `for ${meta.recipient} ♡`;
+      linerNoteDisplay.textContent = meta.linerNote;
+      if (pomLetterDisplay) {
+        pomLetterDisplay.textContent = meta.linerNote;
+      }
+      hugCountBadge.textContent = hugCount;
+      applyCassetteTheme(meta.theme);
+      updateCassetteInfo();
+    }
+
+    function setPlayingVisual(playing) {
+      isPlaying = playing;
+      playIcon.classList.toggle("hidden", playing);
+      pauseIcon.classList.toggle("hidden", !playing);
+      reelLeft.classList.toggle("reel-spinning", playing);
+      reelLeft.classList.toggle("reel-paused", !playing);
+      reelRight.classList.toggle("reel-spinning", playing);
+      reelRight.classList.toggle("reel-paused", !playing);
+      marqueeLabel.classList.toggle("marquee-paused", !playing);
+      ledIndicator.classList.toggle("led-on", playing);
+      ledIndicator.classList.toggle("led-off", !playing);
+      ledStatusText.textContent = playing ? "Now playing for you~" : "Ready to spin for you~";
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden", "toast-enter");
+      void toastEl.offsetWidth;
+      toastEl.classList.add("toast-enter");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2400);
+    }
+
+    function spawnConfetti(x, y, emojis) {
+      for (let i = 0; i < 10; i++) {
+        const el = document.createElement("span");
+        el.className = "confetti-piece";
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const dx = (Math.random() - 0.5) * 140;
+        const dy = -40 - Math.random() * 90;
+        const rot = (Math.random() - 0.5) * 120;
+        el.style.setProperty("--dx", `${dx}px`);
+        el.style.setProperty("--dy", `${dy}px`);
+        el.style.setProperty("--rot", `${rot}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+      }
+    }
+
+    // =========================================================================
+    // 4. AUDIO ENGINE (AUTO ./tattooed-heart.mp3 -> UPLOAD MP3 -> LO-FI SYNTH)
+    // =========================================================================
+    const DEFAULT_LOCAL_MP3 = "./tattooed-heart.mp3";
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        synthGain = audioCtx.createGain();
+        synthGain.gain.value = parseFloat(volumeSlider.value) * 0.22;
+        synthGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSynthNote(freq) {
+      if (!audioCtx || !synthGain) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.exponentialRampToValueAtTime(0.8, now + 0.04);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+      osc.connect(noteGain);
+      noteGain.connect(synthGain);
+
+      osc.start(now);
+      osc.stop(now + 0.9);
+    }
+
+    function startFallbackSynth() {
+      isUsingFallbackAudio = true;
+      initAudioContext();
+      stopFallbackSynth();
+
+      playSynthNote(currentSong.melody[noteStep % currentSong.melody.length]);
+      noteStep++;
+
+      synthTimer = setInterval(() => {
+        const freq = currentSong.melody[noteStep % currentSong.melody.length];
+        playSynthNote(freq);
+        noteStep++;
+      }, 650);
+
+      fallbackProgressTimer = setInterval(() => {
+        fallbackElapsed += 0.25;
+        if (fallbackElapsed >= currentSong.duration) {
+          fallbackElapsed = 0;
+        }
+        currentTimeEl.textContent = formatTime(fallbackElapsed);
+        progressBar.value = (fallbackElapsed / currentSong.duration) * 100;
+      }, 250);
+    }
+
+    function stopFallbackSynth() {
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+      if (fallbackProgressTimer) {
+        clearInterval(fallbackProgressTimer);
+        fallbackProgressTimer = null;
+      }
+    }
+
+    async function togglePlayPause() {
+      if (isPlaying) {
+        audioPlayer.pause();
+        stopFallbackSynth();
+        setPlayingVisual(false);
+        return;
+      }
+
+      if (currentSong.src) {
+        try {
+          isUsingFallbackAudio = false;
+          audioPlayer.volume = parseFloat(volumeSlider.value);
+          await audioPlayer.play();
+          setPlayingVisual(true);
+        } catch {
+          startFallbackSynth();
+          setPlayingVisual(true);
+          showToast("Playing built-in lo-fi melody \uD83C\uDFB5");
+        }
+      } else {
+        startFallbackSynth();
+        setPlayingVisual(true);
+      }
+    }
+
+    // Cek otomatis apakah file ./tattooed-heart.mp3 ada di folder yang sama (VS Code)
+    function tryLoadLocalDefaultMp3() {
+      audioPlayer.src = DEFAULT_LOCAL_MP3;
+      audioPlayer.addEventListener(
+        "canplay",
+        () => {
+          if (!currentSong.src) {
+            currentSong.src = DEFAULT_LOCAL_MP3;
+            isUsingFallbackAudio = false;
+            if (Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+              currentSong.duration = audioPlayer.duration;
+            }
+            updateCassetteInfo();
+          }
+        },
+        { once: true }
+      );
+      audioPlayer.addEventListener(
+        "error",
+        () => {
+          if (audioPlayer.src.includes("tattooed-heart.mp3") && !currentSong.src) {
+            isUsingFallbackAudio = true;
+            updateCassetteInfo();
+          }
+        },
+        { once: true }
+      );
+    }
+
+    playPauseBtn.addEventListener("click", togglePlayPause);
+
+    audioPlayer.addEventListener("timeupdate", () => {
+      if (!isUsingFallbackAudio && Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+        durationTimeEl.textContent = formatTime(audioPlayer.duration);
+        progressBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+      }
+    });
+
+    audioPlayer.addEventListener("ended", () => {
+      audioPlayer.currentTime = 0;
+      audioPlayer.play().catch(() => setPlayingVisual(false));
+    });
+
+    progressBar.addEventListener("input", () => {
+      const pct = parseFloat(progressBar.value) / 100;
+      if (!isUsingFallbackAudio && Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+        audioPlayer.currentTime = pct * audioPlayer.duration;
+        currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+      } else {
+        fallbackElapsed = pct * currentSong.duration;
+        currentTimeEl.textContent = formatTime(fallbackElapsed);
+      }
+    });
+
+    volumeSlider.addEventListener("input", () => {
+      const vol = parseFloat(volumeSlider.value);
+      audioPlayer.volume = vol;
+      if (synthGain) {
+        synthGain.gain.value = vol * 0.22;
+      }
+    });
+
+    addMp3Btn.addEventListener("click", () => mp3FileInput.click());
+
+    mp3FileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      stopFallbackSynth();
+      if (currentSong.src && currentSong.src.startsWith("blob:")) {
+        URL.revokeObjectURL(currentSong.src);
+      }
+
+      const blobUrl = URL.createObjectURL(file);
+      currentSong.src = blobUrl;
+      currentSong.title = file.name.replace(/\.[^/.]+$/, "");
+      currentSong.artist = "Uploaded MP3 \u2022 Side A";
+      isUsingFallbackAudio = false;
+
+      audioPlayer.src = blobUrl;
+      audioPlayer.load();
+      audioPlayer.onloadedmetadata = () => {
+        if (Number.isFinite(audioPlayer.duration)) {
+          currentSong.duration = audioPlayer.duration;
+        }
+        updateCassetteInfo();
+      };
+
+      audioPlayer.play().then(() => {
+        setPlayingVisual(true);
+        showToast(`Now playing: ${currentSong.title} \uD83C\uDFB5`);
+      }).catch(() => {
+        setPlayingVisual(false);
+        showToast("MP3 loaded! Press Play \u25B6");
+      });
+
+      mp3FileInput.value = "";
+    });
+
+    // Theme switcher untuk warna body kaset
+    document.querySelectorAll(".theme-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        meta.theme = dot.dataset.theme;
+        saveMeta();
+        applyCassetteTheme(meta.theme);
+      });
+    });
+
+    // =========================================================================
+    // 5. VIRTUAL HUG & POMERANIAN INTERACTION
+    // =========================================================================
+    hugBtn.addEventListener("click", () => {
+      hugCount += 1;
+      saveHugCount();
+      hugCountBadge.textContent = hugCount;
+
+      const rect = hugBtn.getBoundingClientRect();
+      spawnConfetti(rect.left + rect.width / 2, rect.top, ["\uD83E\uDD17", "\uD83D\uDC96", "\uD83E\uDDE1", "\u2728"]);
+      showToast(`Virtual hug #${hugCount} delivered!`);
+    });
+
+    const pomCheers = [
+      "bork! my human says you're the cutest!",
+      "woof! sending you 1,000 forehead kisses!",
+      "tail wagging because you're so lovable~",
+      "official report: you're the sweetest partner ever!",
+    ];
+    let pomTapIdx = 0;
+
+    if (pomCard) {
+      pomCard.addEventListener("click", () => {
+        pomCard.classList.remove("wiggle-pop");
+        void pomCard.offsetWidth;
+        pomCard.classList.add("wiggle-pop");
+
+        const rect = pomCard.getBoundingClientRect();
+        spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 3, ["\uD83D\uDC96", "\uD83D\uDC3E", "\u2728", "\uD83C\uDF38"]);
+
+        if (pomMessageText) {
+          pomMessageText.textContent = pomCheers[pomTapIdx % pomCheers.length];
+          pomTapIdx++;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. NOTE BEHIND THE TAPE & EDIT MODAL
+    // =========================================================================
+    toggleLetterBtn.addEventListener("click", () => {
+      letterSection.classList.toggle("hidden");
+      if (!letterSection.classList.contains("hidden")) {
+        letterSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+    closeLetterBtn.addEventListener("click", () => letterSection.classList.add("hidden"));
+
+    function openEditModal() {
+      inputTitle.value = meta.title;
+      inputRecipient.value = meta.recipient;
+      inputLinerNote.value = meta.linerNote;
+      editModal.classList.remove("hidden");
+      editModal.classList.add("flex");
+    }
+    function closeEditModal() {
+      editModal.classList.add("hidden");
+      editModal.classList.remove("flex");
+    }
+
+    editMetaBtn.addEventListener("click", openEditModal);
+    editLetterInlineBtn.addEventListener("click", openEditModal);
+    if (editPomLetterBtn) editPomLetterBtn.addEventListener("click", openEditModal);
+    closeModalBtn.addEventListener("click", closeEditModal);
+    cancelEditBtn.addEventListener("click", closeEditModal);
+    editModal.addEventListener("click", (e) => {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    editForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      meta.title = inputTitle.value.trim() || defaultMeta.title;
+      meta.recipient = inputRecipient.value.trim() || defaultMeta.recipient;
+      meta.linerNote = inputLinerNote.value.trim() || defaultMeta.linerNote;
+      saveMeta();
+      renderMeta();
+      closeEditModal();
+      showToast("Mixtape note saved \uD83D\uDC96");
+    });
+
+    // =========================================================================
+    // 7. INITIALIZE
+    // =========================================================================
+    renderMeta();
+    setPlayingVisual(false);
+    tryLoadLocalDefaultMp3();
+  </script>
+</body>
+</html>
